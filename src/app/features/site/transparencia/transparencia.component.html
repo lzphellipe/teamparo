@@ -1,0 +1,123 @@
+<!-- ============ CABEÇALHO DA PÁGINA ============ -->
+<section class="page-hero">
+  <div class="tp-container">
+    <span class="tp-kicker">Transparência</span>
+    <h1>Confiança se constrói com clareza</h1>
+    <p class="tp-lead">
+      Cada recurso que chega à TEAMPARO vem de pessoas e organizações que acreditam na causa.
+      Por isso, prestamos contas de forma aberta — do que recebemos ao que realizamos.
+    </p>
+  </div>
+</section>
+
+<!-- ============ COMPROMISSOS ============ -->
+<section class="tp-section">
+  <div class="tp-container">
+    <div class="tp-grid tp-grid--3">
+      <article class="tp-card commit">
+        <h3>Contas abertas</h3>
+        <p class="tp-muted">Relatórios e demonstrativos disponíveis para qualquer pessoa consultar.</p>
+      </article>
+      <article class="tp-card commit">
+        <h3>Linguagem clara</h3>
+        <p class="tp-muted">Prestação de contas explicada de forma simples, sem jargão técnico.</p>
+      </article>
+      <article class="tp-card commit">
+        <h3>Uso responsável</h3>
+        <p class="tp-muted">A maior parte dos recursos vai direto para os programas e o atendimento.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCUMENTOS ============ -->
+<section class="tp-section tp-section--alt">
+  <div class="tp-container">
+    <tp-section-heading
+      kicker="Documentos"
+      title="Nossos documentos, sempre disponíveis"
+      subtitle="Baixe e consulte os registros oficiais da associação." />
+
+    <div class="tp-grid tp-grid--3">
+      @for (doc of content.transparency; track doc.title) {
+        <a class="doc" [href]="doc.href">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" />
+          </svg>
+          <span class="doc-text"><strong>{{ doc.title }}</strong><span class="doc-year">{{ doc.year }}</span></span>
+        </a>
+      }
+    </div>
+    <p class="tp-muted note">Os arquivos serão disponibilizados assim que a associação concluir a publicação oficial.</p>
+  </div>
+</section>
+
+<!-- ============ COMO APLICAMOS AS DOAÇÕES ============ -->
+<section class="tp-section">
+  <div class="tp-container">
+    <tp-section-heading
+      kicker="Para onde vai cada real"
+      title="Como aplicamos as doações"
+      subtitle="Uma visão de como os recursos foram distribuídos no último período." />
+
+    <div class="allocation">
+      @for (a of content.allocation; track a.area) {
+        <div class="alloc-row">
+          <div class="alloc-head">
+            <span class="alloc-area">{{ a.area }}</span>
+            <span class="alloc-pct">{{ a.percent }}%</span>
+          </div>
+          <div class="alloc-track" role="img" [attr.aria-label]="a.area + ': ' + a.percent + ' por cento'">
+            <span class="alloc-fill" [style.width.%]="a.percent"></span>
+          </div>
+          <p class="alloc-desc tp-muted">{{ a.description }}</p>
+        </div>
+      }
+    </div>
+    <p class="tp-muted note">Percentuais ilustrativos — serão atualizados com o demonstrativo oficial do período.</p>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="numbers" aria-label="Nossos números">
+  <div class="tp-container stats">
+    @for (s of content.impact; track s.label) {
+      <div class="stat"><span class="num">{{ s.value }}</span><span class="lbl">{{ s.label }}</span></div>
+    }
+  </div>
+</section>
+
+<!-- ============ GOVERNANÇA ============ -->
+<section class="tp-section tp-section--alt">
+  <div class="tp-container">
+    <tp-section-heading
+      kicker="Quem administra"
+      title="Governança da associação"
+      subtitle="A TEAMPARO é administrada por uma diretoria eleita, com conselho fiscal independente." />
+
+    <div class="tp-grid tp-grid--4">
+      @for (g of content.governance; track g.role) {
+        <article class="tp-card gov">
+          <span class="gov-role">{{ g.role }}</span>
+          <span class="gov-name">{{ g.name }}</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ CANAL DE DÚVIDAS ============ -->
+<section class="tp-section">
+  <div class="tp-container">
+    <div class="channel">
+      <div>
+        <h2>Ficou com alguma dúvida sobre as contas?</h2>
+        <p class="tp-muted">Fale com a gente. Toda pergunta sobre o uso dos recursos é bem-vinda e será respondida.</p>
+      </div>
+      <div class="channel-cta">
+        <tp-button variant="primary" routerLink="/" fragment="contato">Falar com a TEAMPARO</tp-button>
+        <tp-button variant="ghost" routerLink="/" fragment="ajudar">Quero apoiar</tp-button>
+      </div>
+    </div>
+  </div>
+</section>

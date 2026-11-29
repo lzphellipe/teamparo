@@ -1,0 +1,44 @@
+/* Cabeçalho da página */
+.page-hero { padding-block: clamp(2.5rem, 6vw, 4rem) var(--space-7); }
+.page-hero h1 { font-size: var(--text-display); margin: var(--space-2) 0 var(--space-4); }
+.page-hero .tp-lead { max-width: 60ch; }
+
+.commit h3 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+
+.note { margin-top: var(--space-5); font-size: var(--text-sm); }
+
+/* Documentos */
+.doc { display: flex; align-items: center; gap: .9rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1.1rem 1.3rem; text-decoration: none; color: var(--ink); }
+.doc:hover { border-color: var(--primary); }
+.doc svg { color: var(--accent-strong); flex-shrink: 0; }
+.doc-text { display: flex; flex-direction: column; }
+.doc-text strong { color: var(--primary-strong); }
+.doc-year { font-size: var(--text-sm); color: var(--ink-muted); }
+
+/* Alocação de recursos */
+.allocation { display: flex; flex-direction: column; gap: var(--space-5); max-width: 820px; }
+.alloc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .4rem; }
+.alloc-area { font-weight: 700; color: var(--ink); font-size: var(--text-lg); }
+.alloc-pct { font-family: var(--font-display); font-weight: 700; color: var(--primary-strong); font-size: var(--text-lg); }
+.alloc-track { height: 14px; background: var(--surface-alt); border-radius: var(--radius-pill); overflow: hidden; }
+.alloc-fill { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--spectrum); }
+[data-contrast="high"] .alloc-fill { background: var(--primary); }
+.alloc-desc { margin: .5rem 0 0; }
+
+/* Números */
+.numbers { background: var(--primary-strong); color: #fff; }
+.numbers .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding-block: var(--space-7); text-align: center; }
+.numbers .num { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; }
+.numbers .lbl { display: block; margin-top: .5rem; opacity: .9; }
+@media (max-width: 900px) { .numbers .stats { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; } }
+@media (max-width: 560px) { .numbers .stats { grid-template-columns: 1fr; } }
+
+/* Governança */
+.gov { display: flex; flex-direction: column; gap: .3rem; text-align: center; align-items: center; }
+.gov-role { font-family: var(--font-display); font-weight: 700; color: var(--primary-strong); font-size: var(--text-lg); }
+.gov-name { color: var(--ink-muted); }
+
+/* Canal de dúvidas */
+.channel { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.5rem); }
+.channel h2 { font-size: var(--text-xl); margin-bottom: var(--space-2); }
+.channel-cta { display: flex; gap: .9rem; flex-wrap: wrap; }

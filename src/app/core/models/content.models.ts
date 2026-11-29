@@ -27,3 +27,16 @@ export interface ImpactStat {
   value: string;
   label: string;
 }
+
+/** Como as doações são aplicadas (para a página de transparência). */
+export interface AllocationItem {
+  area: string;
+  percent: number;
+  description: string;
+}
+
+/** Composição da diretoria / governança. */
+export interface GovernanceMember {
+  role: string;
+  name: string;
+}

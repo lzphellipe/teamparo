@@ -14,17 +14,18 @@
     </a>
 
     <nav class="nav" [class.open]="menuOpen()" aria-label="Menu principal">
-      <a href="#sobre" (click)="closeMenu()">Quem somos</a>
-      <a href="#fazemos" (click)="closeMenu()">O que fazemos</a>
-      <a href="#recursos" (click)="closeMenu()">Recursos</a>
-      <a href="#ajudar" (click)="closeMenu()">Como ajudar</a>
-      <a href="#transparencia" (click)="closeMenu()">Transparência</a>
-      <a href="#contato" (click)="closeMenu()">Contato</a>
+      <a routerLink="/" fragment="sobre" (click)="closeMenu()">Quem somos</a>
+      <a routerLink="/" fragment="fazemos" (click)="closeMenu()">O que fazemos</a>
+      <a routerLink="/" fragment="recursos" (click)="closeMenu()">Recursos</a>
+      <a routerLink="/" fragment="ajudar" (click)="closeMenu()">Como ajudar</a>
+      <a routerLink="/transparencia" (click)="closeMenu()">Transparência</a>
+      <a routerLink="/cadastro-familia" (click)="closeMenu()">Cadastre-se</a>
+      <a routerLink="/" fragment="contato" (click)="closeMenu()">Contato</a>
     </nav>
 
     <div class="actions">
-      <tp-button variant="ghost" href="#ajudar" class="hide-sm">Seja voluntário</tp-button>
-      <tp-button variant="primary" href="#ajudar">Doar</tp-button>
+      <tp-button variant="ghost" routerLink="/cadastro-familia" class="hide-sm">Cadastrar família</tp-button>
+      <tp-button variant="primary" routerLink="/" fragment="ajudar">Doar</tp-button>
       <button class="menu-toggle" type="button" (click)="toggleMenu()"
               [attr.aria-expanded]="menuOpen()" aria-controls="nav" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M3 12h18M3 18h18" /></svg>

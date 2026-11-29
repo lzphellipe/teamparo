@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ImpactStat, Program, ResourceGroup, Sponsor, TransparencyDoc } from '../models/content.models';
+import { AllocationItem, GovernanceMember, ImpactStat, Program, ResourceGroup, Sponsor, TransparencyDoc } from '../models/content.models';
 
 /**
  * Fonte única do conteúdo institucional.
@@ -46,6 +46,25 @@ export class ContentService {
     { title: 'Relatório anual de atividades', year: '2025', href: '#' },
     { title: 'Demonstrativo financeiro', year: '2025', href: '#' },
     { title: 'Estatuto social', year: 'Vigente', href: '#' },
+    { title: 'Ata de fundação e registros', year: 'Vigente', href: '#' },
+    { title: 'Relatório de doações', year: '2025', href: '#' },
+    { title: 'Prestação de contas a parceiros', year: '2025', href: '#' },
+  ];
+
+  // TODO: substituir pelos percentuais reais da aplicação de recursos da ONG.
+  readonly allocation: AllocationItem[] = [
+    { area: 'Programas e atendimento', percent: 68, description: 'Acolhimento, grupos de apoio, oficinas e inclusão.' },
+    { area: 'Estrutura e manutenção', percent: 18, description: 'Espaço, materiais e custos operacionais.' },
+    { area: 'Comunicação e captação', percent: 9, description: 'Divulgação da causa e ações de arrecadação.' },
+    { area: 'Reserva', percent: 5, description: 'Fundo para imprevistos e continuidade.' },
+  ];
+
+  // TODO: preencher com a diretoria real eleita em assembleia.
+  readonly governance: GovernanceMember[] = [
+    { role: 'Presidência', name: 'A definir' },
+    { role: 'Vice-presidência', name: 'A definir' },
+    { role: 'Tesouraria', name: 'A definir' },
+    { role: 'Conselho fiscal', name: 'A definir' },
   ];
 
   readonly sponsors: Sponsor[] = [
