@@ -8,6 +8,25 @@
   <meta name="description" content="A TEAMPARO acolhe pessoas autistas e com outras neurodivergências e suas famílias, promovendo inclusão, autonomia e direitos.">
   <meta name="theme-color" content="#155E58">
 
+  <!-- Content Security Policy: reduz a superfície de XSS/injeção.
+       Libera apenas as origens de que o site precisa (Google Fonts e VLibras).
+       Obs.: frame-ancestors, HSTS e X-Frame-Options precisam ser HTTP headers
+       (não funcionam via meta) — veja /security/. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    base-uri 'self';
+    object-src 'none';
+    script-src 'self' https://vlibras.gov.br 'wasm-unsafe-eval';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com https://vlibras.gov.br data:;
+    img-src 'self' data: https:;
+    connect-src 'self' https://vlibras.gov.br;
+    form-action 'self';
+    frame-ancestors 'none';
+    upgrade-insecure-requests;
+  ">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="TEAMPARO — Inclusão e amparo à neurodiversidade">
@@ -50,10 +69,6 @@
     <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
   </div>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script>
-    window.addEventListener('load', function () {
-      try { new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
-    });
-  </script>
+  <script src="assets/vlibras-init.js"></script>
 </body>
 </html>

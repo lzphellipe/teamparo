@@ -50,11 +50,25 @@ src/
 - JSON-LD `schema.org/NGO` em `index.html`.
 - `SeoService` atualiza title e meta tags (description / Open Graph) por rota.
 
-## Área administrativa (`/admin`)
+## Área administrativa (`/admin`) e segurança
 
-Esqueleto com Painel, Eventos, Doações e Voluntários usando `AdminDataService` (dados mockados).
-Cada método já devolve `Observable`, então a migração para o back-end **Spring Boot** é só trocar
-o `of(...)` por `HttpClient` (ex.: `this.http.get<Evento[]>('/api/eventos')`).
+A área administrativa fica **oculta e protegida por login**:
+
+- Acesse `/acesso` para entrar com **usuário e senha**.
+- `/admin` é ocultada por um `canMatch`: visitante anônimo é levado à home.
+- Em desenvolvimento (`npm start`), o login funciona em **modo mock** — credencial
+  de teste em `src/environments/environment.development.ts`
+  (`admin` / `teamparo@2026`). **Não é segredo e só vale em dev.**
+- Em produção, a validação é feita pelo back-end (`apiUrl` em `environment.ts`,
+  `useMockAuth: false`).
+
+Páginas (Painel, Eventos, Doações, Voluntários) usam `AdminDataService` (mock).
+Cada método devolve `Observable`, então migrar para o **Spring Boot** é trocar o
+`of(...)` por `HttpClient` (ex.: `this.http.get<Evento[]>('/api/eventos')`).
+
+> ⚠️ Login e guard no front são **UX/defesa em profundidade**, não autorização.
+> A segurança real é no back-end. Leia **[SECURITY.md](./SECURITY.md)** (checklist OWASP)
+> e use os cabeçalhos de `/security/` (`nginx.conf` ou `_headers`) ao publicar.
 
 ## Pontos a preencher antes de publicar
 
@@ -62,4 +76,4 @@ o `of(...)` por `HttpClient` (ex.: `this.http.get<Evento[]>('/api/eventos')`).
 - [ ] Inserir os **textos oficiais** de missão, visão e valores.
 - [ ] Telefone, e-mail, endereço e patrocinadores reais.
 - [ ] Trocar os números de impacto e os documentos de transparência pelos verdadeiros.
-- [ ] Adicionar autenticação/guard nas rotas `/admin`.
+- [ ] Implementar a autenticação no back-end (ver `SECURITY.md`) e aplicar os headers de `/security/`.
