@@ -1,0 +1,180 @@
+<!-- ============ CABEÇALHO ============ -->
+<section class="page-hero">
+  <div class="tp-container">
+    <span class="tp-kicker">Cadastro de famílias atípicas</span>
+    <h1>Dê o primeiro passo com a gente</h1>
+    <p class="tp-lead">
+      Preencha o cadastro e a TEAMPARO entra em contato para acolher sua família,
+      tirar dúvidas e indicar o apoio certo. É gratuito e leva poucos minutos.
+    </p>
+  </div>
+</section>
+
+<section class="tp-section form-section">
+  <div class="tp-container narrow">
+
+    <!-- ===== CONFIRMAÇÃO ===== -->
+    @if (protocolo(); as proto) {
+      <div class="sucesso" role="status" aria-live="polite">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" />
+        </svg>
+        <h2>Cadastro recebido!</h2>
+        <p>Obrigado por confiar na TEAMPARO. Guardamos o seu protocolo <strong>{{ proto }}</strong>.
+           Em breve entraremos em contato pelo e-mail ou telefone informado.</p>
+        <tp-button variant="ghost" type="button" (click)="novoCadastro()">Fazer outro cadastro</tp-button>
+      </div>
+    } @else {
+
+      @if (erroEnvio()) {
+        <p class="erro-geral" role="alert">Não foi possível enviar agora. Tente novamente em instantes.</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+
+        <!-- ===== RESPONSÁVEL ===== -->
+        <fieldset>
+          <legend>Sobre você (responsável)</legend>
+
+          <div class="campo">
+            <label for="responsavelNome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input id="responsavelNome" type="text" formControlName="responsavelNome" autocomplete="name"
+                   [attr.aria-invalid]="invalido('responsavelNome')" aria-describedby="err-responsavelNome" />
+            @if (invalido('responsavelNome')) {
+              <span class="erro" id="err-responsavelNome">Informe seu nome completo.</span>
+            }
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="parentesco">Sua relação com a pessoa atípica <span class="req" aria-hidden="true">*</span></label>
+              <select id="parentesco" formControlName="parentesco" [attr.aria-invalid]="invalido('parentesco')" aria-describedby="err-parentesco">
+                <option value="" disabled>Selecione…</option>
+                @for (p of parentescos; track p) { <option [value]="p">{{ p }}</option> }
+              </select>
+              @if (invalido('parentesco')) { <span class="erro" id="err-parentesco">Selecione uma opção.</span> }
+            </div>
+
+            <div class="campo">
+              <label for="telefone">Telefone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+              <input id="telefone" type="tel" formControlName="telefone" autocomplete="tel" placeholder="(00) 00000-0000"
+                     [attr.aria-invalid]="invalido('telefone')" aria-describedby="err-telefone" />
+              @if (invalido('telefone')) { <span class="erro" id="err-telefone">Informe um telefone com DDD.</span> }
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" type="email" formControlName="email" autocomplete="email"
+                   [attr.aria-invalid]="invalido('email')" aria-describedby="err-email" />
+            @if (invalido('email')) { <span class="erro" id="err-email">Informe um e-mail válido.</span> }
+          </div>
+
+          <div class="linha">
+            <div class="campo cidade">
+              <label for="cidade">Cidade <span class="req" aria-hidden="true">*</span></label>
+              <input id="cidade" type="text" formControlName="cidade" autocomplete="address-level2"
+                     [attr.aria-invalid]="invalido('cidade')" aria-describedby="err-cidade" />
+              @if (invalido('cidade')) { <span class="erro" id="err-cidade">Informe sua cidade.</span> }
+            </div>
+            <div class="campo uf">
+              <label for="uf">UF <span class="req" aria-hidden="true">*</span></label>
+              <select id="uf" formControlName="uf" [attr.aria-invalid]="invalido('uf')" aria-describedby="err-uf">
+                <option value="" disabled>--</option>
+                @for (u of ufs; track u) { <option [value]="u">{{ u }}</option> }
+              </select>
+              @if (invalido('uf')) { <span class="erro" id="err-uf">Selecione.</span> }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ===== PESSOA ATÍPICA ===== -->
+        <fieldset>
+          <legend>Sobre a pessoa atípica</legend>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="pessoaNome">Nome <span class="req" aria-hidden="true">*</span></label>
+              <input id="pessoaNome" type="text" formControlName="pessoaNome"
+                     [attr.aria-invalid]="invalido('pessoaNome')" aria-describedby="err-pessoaNome" />
+              @if (invalido('pessoaNome')) { <span class="erro" id="err-pessoaNome">Informe o nome.</span> }
+            </div>
+            <div class="campo">
+              <label for="nascimento">Data de nascimento <span class="req" aria-hidden="true">*</span></label>
+              <input id="nascimento" type="date" formControlName="nascimento"
+                     [attr.aria-invalid]="invalido('nascimento')" aria-describedby="err-nascimento" />
+              @if (invalido('nascimento')) { <span class="erro" id="err-nascimento">Informe a data.</span> }
+            </div>
+          </div>
+
+          <fieldset class="grupo" formArrayName="diagnosticos"
+                    [attr.aria-invalid]="diagnosticosArray.invalid && diagnosticosArray.touched"
+                    aria-describedby="err-diagnosticos">
+            <legend class="grupo-legend">Diagnóstico(s) <span class="req" aria-hidden="true">*</span></legend>
+            <p class="ajuda">Pode marcar mais de um. Se ainda não houver diagnóstico, marque “Em investigação”.</p>
+            <div class="checks">
+              @for (d of diagnosticos; track d; let i = $index) {
+                <label class="check">
+                  <input type="checkbox" [formControlName]="i" />
+                  <span>{{ d }}</span>
+                </label>
+              }
+            </div>
+            @if (diagnosticosArray.invalid && diagnosticosArray.touched) {
+              <span class="erro" id="err-diagnosticos">Marque ao menos uma opção.</span>
+            }
+          </fieldset>
+
+          <div class="switches">
+            <label class="check"><input type="checkbox" formControlName="temLaudo" /><span>Já possui laudo / relatório médico</span></label>
+            <label class="check"><input type="checkbox" formControlName="emAcompanhamento" /><span>Está em acompanhamento (terapia ou médico)</span></label>
+          </div>
+        </fieldset>
+
+        <!-- ===== NECESSIDADES ===== -->
+        <fieldset>
+          <legend>Como a TEAMPARO pode ajudar</legend>
+          <fieldset class="grupo" formArrayName="apoios">
+            <legend class="grupo-legend">Tipos de apoio que você procura</legend>
+            <p class="ajuda">Opcional — marque o que fizer sentido para a sua família.</p>
+            <div class="checks">
+              @for (a of apoios; track a; let i = $index) {
+                <label class="check">
+                  <input type="checkbox" [formControlName]="i" />
+                  <span>{{ a }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="observacoes">Quer nos contar mais alguma coisa?</label>
+            <textarea id="observacoes" rows="4" formControlName="observacoes"
+                      placeholder="Conte o que achar importante para entendermos melhor sua situação."></textarea>
+          </div>
+        </fieldset>
+
+        <!-- ===== CONSENTIMENTO ===== -->
+        <fieldset>
+          <legend>Consentimento</legend>
+          <label class="check consent" [class.campo-invalido]="invalido('consentimento')">
+            <input type="checkbox" formControlName="consentimento"
+                   [attr.aria-invalid]="invalido('consentimento')" aria-describedby="err-consentimento" />
+            <span>Autorizo a TEAMPARO a usar estes dados para entrar em contato e me oferecer apoio,
+                  conforme a Lei Geral de Proteção de Dados (LGPD). <span class="req" aria-hidden="true">*</span></span>
+          </label>
+          @if (invalido('consentimento')) {
+            <span class="erro" id="err-consentimento">É preciso aceitar para enviar o cadastro.</span>
+          }
+        </fieldset>
+
+        <div class="acoes">
+          <tp-button variant="primary" type="submit">
+            {{ enviando() ? 'Enviando…' : 'Enviar cadastro' }}
+          </tp-button>
+          <p class="obrigatorio"><span class="req" aria-hidden="true">*</span> campos obrigatórios</p>
+        </div>
+      </form>
+    }
+  </div>
+</section>

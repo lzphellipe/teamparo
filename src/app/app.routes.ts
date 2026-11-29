@@ -11,6 +11,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/site/home/home.component').then((m) => m.HomeComponent),
         title: 'TEAMPARO — Inclusão e amparo à neurodiversidade',
       },
+      {
+        path: 'transparencia',
+        loadComponent: () => import('./features/site/transparencia/transparencia.component').then((m) => m.TransparenciaComponent),
+        title: 'Transparência — TEAMPARO',
+      },
+      {
+        path: 'cadastro-familia',
+        loadComponent: () => import('./features/site/cadastro-familia/cadastro-familia.component').then((m) => m.CadastroFamiliaComponent),
+        title: 'Cadastro de famílias atípicas — TEAMPARO',
+      },
     ],
   },
   {
