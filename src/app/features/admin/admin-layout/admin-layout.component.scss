@@ -6,11 +6,16 @@
 .sidebar nav a { color: rgba(255,255,255,.85); text-decoration: none; padding: .65rem .85rem; border-radius: var(--radius-sm); font-weight: 700; }
 .sidebar nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
 .sidebar nav a.active { background: #fff; color: var(--primary-strong); }
-.back { margin-top: auto; color: rgba(255,255,255,.85); text-decoration: none; font-size: var(--text-sm); }
+.user-box { margin-top: auto; display: flex; flex-direction: column; gap: .6rem; border-top: 1px solid rgba(255,255,255,.18); padding-top: var(--space-4); }
+.user { font-size: var(--text-sm); color: rgba(255,255,255,.75); }
+.user strong { color: #fff; }
+.sair { align-self: flex-start; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: var(--radius-pill); padding: .4rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.sair:hover { background: rgba(255,255,255,.22); }
+.back { color: rgba(255,255,255,.85); text-decoration: none; font-size: var(--text-sm); }
 .content { padding: clamp(1.5rem, 4vw, 2.75rem); background: var(--bg); }
 @media (max-width: 760px) {
   .admin { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .sidebar nav { flex-direction: row; flex-wrap: wrap; }
-  .back { margin: 0; }
+  .user-box { margin: 0; flex-direction: row; align-items: center; border-top: 0; padding-top: 0; }
 }

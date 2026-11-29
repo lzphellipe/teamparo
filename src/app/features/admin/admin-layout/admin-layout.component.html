@@ -12,7 +12,13 @@
       <a routerLink="doacoes" routerLinkActive="active">Doações</a>
       <a routerLink="voluntarios" routerLinkActive="active">Voluntários</a>
     </nav>
-    <a class="back" routerLink="/">← Voltar ao site</a>
+    <div class="user-box">
+      @if (user(); as u) {
+        <span class="user">Conectado como <strong>{{ u.username }}</strong></span>
+      }
+      <button type="button" class="sair" (click)="sair()">Sair</button>
+      <a class="back" routerLink="/">← Voltar ao site</a>
+    </div>
   </aside>
   <main class="content">
     <router-outlet />
