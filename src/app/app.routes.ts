@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminActivateGuard, adminMatchGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
@@ -23,9 +24,20 @@ export const routes: Routes = [
       },
     ],
   },
+
+  // Login da área restrita (rota não divulgada no site).
   {
-    // Área administrativa (esqueleto pronto para integrar ao back-end Spring Boot)
+    path: 'acesso',
+    loadComponent: () => import('./features/admin/login/login.component').then((m) => m.LoginComponent),
+    title: 'Acesso restrito — TEAMPARO',
+  },
+
+  {
+    // Área administrativa — OCULTA: canMatch manda o anônimo para a home,
+    // como se a rota não existisse. (A autorização real é no back-end.)
     path: 'admin',
+    canMatch: [adminMatchGuard],
+    canActivateChild: [adminActivateGuard],
     loadComponent: () =>
       import('./features/admin/admin-layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [
@@ -52,5 +64,6 @@ export const routes: Routes = [
       },
     ],
   },
+
   { path: '**', redirectTo: '' },
 ];

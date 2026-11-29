@@ -1,0 +1,39 @@
+<main class="login" id="conteudo">
+  <section class="card" aria-labelledby="login-title">
+    <span class="brand" aria-hidden="true">
+      <svg viewBox="0 0 240 120" width="56" height="28">
+        <path d="M60,60 C60,30 100,30 120,60 C140,90 180,90 180,60 C180,30 140,30 120,60 C100,90 60,90 60,60 Z"
+              fill="none" stroke="#15708F" stroke-width="15" stroke-linecap="round" />
+      </svg>
+      <span class="name">TEA<b>MPARO</b></span>
+    </span>
+
+    <h1 id="login-title">Acesso restrito</h1>
+    <p class="sub">Área administrativa da associação. Use seu usuário e senha.</p>
+
+    @if (erro(); as msg) {
+      <p class="erro" role="alert">{{ msg }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+      <div class="campo">
+        <label for="username">Usuário</label>
+        <input id="username" type="text" formControlName="username" autocomplete="username"
+               autocapitalize="none" spellcheck="false"
+               [attr.aria-invalid]="form.get('username')?.invalid && form.get('username')?.touched" />
+      </div>
+
+      <div class="campo">
+        <label for="password">Senha</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password"
+               [attr.aria-invalid]="form.get('password')?.invalid && form.get('password')?.touched" />
+      </div>
+
+      <tp-button variant="primary" type="submit">
+        {{ enviando() ? 'Entrando…' : 'Entrar' }}
+      </tp-button>
+    </form>
+
+    <a class="voltar" routerLink="/">← Voltar ao site</a>
+  </section>
+</main>
